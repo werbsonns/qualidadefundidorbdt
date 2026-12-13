@@ -78,15 +78,15 @@ function ring(r,p,c){return'<circle cx="110" cy="110" r="'+r+'" class="tr"/><cir
 function render(){
 var g=get(+sel.value),o=g.o,F=sum(o.f),X={},TQ=0,Z={},tbs={};
 T.forEach(function(t){X[t]=dayTot(o,t);Z[t]=sum(X[t]);TQ+=Z[t];tbs[t]=Object.keys(o[t]).map(function(c){return[c,sum(o[t][c])]}).sort(function(a,b){return b[1]-a[1]})});
-var V=Z.v,S=Z.s,Qq=Z.q,FB=F-V,CR=V+S,TC=F-CR,TQM=FB-Qq,TUq=TQM-CR,dv=function(a,b){return b?a/b*100:0};
-var pm=F/(g.mt||1)*100,ptu=dv(TUq,FB),pcr=dv(CR,F);
-var pcrm=dv(TC,F),pqq=dv(TQM,FB);
+var V=Z.v,S=Z.s,Qq=Z.q,FB=F-V,CR=V+S,TC=F-CR,TQM=F-Qq,TUq=F-CR-Qq,dv=function(a,b){return b?a/b*100:0};
+var pm=F/(g.mt||1)*100,ptu=dv(TC,F)*dv(TQM,F)/100,pcr=dv(CR,F);
+var pcrm=dv(TC,F),pqq=dv(TQM,F);
 var h='<section class="c"><div class="k4">'
 +'<div style="--cc:var(--f)"><b>'+F.toLocaleString("pt-BR")+'</b><span>Fundido</span><small>'+fmt(pm)+' da meta</small></div>'
 +'<div style="--cc:var(--s)"><b>'+fmt(pcrm)+'</b><span>% cru</span><small>'+TC+' peças sem quebra crua</small></div>'
 +'<div style="--cc:var(--q)"><b>'+fmt(pqq)+'</b><span>% queimada</span><small>'+TQM+' peças sem quebra queimada</small></div>'
 +'<div style="--cc:var(--v)"><b>'+fmt(ptu)+'</b><span>% peça boa (TU)</span><small>'+TUq+' peças boas</small></div></div></section>';
-var ik=[["Fundido","",F,"--v"],["Quebra verde","QB.VRD",V,"--q"],["Fundido bom","FUN.BOM",FB,"--v"],["Quebra seca","QB.SECA",S,"--s"],["Quebra crua","QB.CRUA",CR,"--s"],["Peça boa crua","TU.CRU",TC,"--s"],["% cru","%CRU",fmt(dv(TC,F)),"--s"],["Quebra queimada","QB.QQ",Qq,"--q"],["Peça boa após queimada","TU.QMA",TQM,"--s"],["% quebra queimada","%QB.QMA",fmt(dv(Qq,FB)),"--q"],["% queimada","%QMA",fmt(dv(TQM,FB)),"--v"],["Peça boa (TU)","TU",TUq,"--v"],["% peça boa (TU)","%TU",fmt(ptu),"--v"]];
+var ik=[["Fundido","",F,"--v"],["Quebra verde","QB.VRD",V,"--q"],["Fundido bom","FUN.BOM",FB,"--v"],["Quebra seca","QB.SECA",S,"--s"],["Quebra crua","QB.CRUA",CR,"--s"],["Peça boa crua","TU.CRU",TC,"--s"],["% cru","%CRU",fmt(dv(TC,F)),"--s"],["Quebra queimada","QB.QQ",Qq,"--q"],["Peça boa após queimada","TU.QMA",TQM,"--s"],["% quebra queimada","%QB.QMA",fmt(dv(Qq,F)),"--q"],["% queimada","%QMA",fmt(dv(TQM,F)),"--v"],["Peça boa (TU)","TU",TUq,"--v"],["% peça boa (TU)","%TU",fmt(ptu),"--v"]];
 h+='<section class="c"><h2>Indicadores operacionais</h2><div class="lg"><span>'+(+sel.value<0?"Visão geral — todos os fundidores":NAMES[+sel.value])+'</span></div><div class="kg">'+ik.map(function(k){return'<div style="--cc:var('+k[3]+')"><b>'+(typeof k[2]=="number"?k[2].toLocaleString("pt-BR"):k[2])+'</b><span>'+k[0]+'</span>'+(k[1]?'<small>'+k[1]+'</small>':'')+'</div>'}).join("")+'</div></section>';
 h+='<section class="c pd">'+T.map(function(t){return'<div style="--cc:var('+CL[t]+')"><span>Quebra '+NM[t]+'</span><b>'+(tbs[t][0][1]?tbs[t][0][0]:"–")+'</b><span class="nmx">'+nm(tbs[t][0][0])+'</span><span>principal defeito · '+tbs[t][0][1]+' peças<br>'+Z[t]+' no total'+(F?' ('+fmt(Z[t]/F*100)+')':'')+'</span></div>'}).join("")+'</section>';
 h+='<section class="c"><details open><summary>Legenda dos defeitos</summary><div class="lgd">'+Object.keys(LEG).map(function(c){return'<div><b>'+c+'</b><span>'+LEG[c]+'</span></div>'}).join("")+'</div></details></section>';
